@@ -1,0 +1,63 @@
+project_name: "AI Family: n8n Workflow Repair"
+slug: ai-family
+event: qwen-local-hackathon-2026
+
+members:
+  - name: Muhammad Bin Zohaib
+    github: ProMBZ
+  - github: abubakarzohaib141
+  - github: syedahafsa12
+
+one_liner: "A fine-tuned Qwen3 assistant for structured n8n failure diagnosis and evidence-based repair suggestions."
+
+base_model: "Qwen/Qwen3-1.7B"
+
+training_tool: unsloth
+training_platform: colab
+method: qlora
+
+dataset:
+  description: >-
+    Synthetic n8n workflow troubleshooting dataset covering 8 failure
+    categories and 48 diagnosis codes. Prepared splits include 3,072
+    training examples, 156 validation examples, 192 main held-out
+    evaluation cases, and 48 independent challenge cases. Training
+    examples combine independently authored scenarios with controlled
+    variations.
+  size: 3468
+  link: "https://github.com/ProMBZ/finetune-anywhere/tree/project-01-n8n-workflow-repair/recipes/n8n-workflow-repair"
+
+model_link: "https://huggingface.co/mbz14151/ai-family-qwen3-n8n-workflow-repair"
+
+quantization: >-
+  4-bit QLoRA training. Published artifact is a 69.8 MB Safetensors
+  LoRA adapter used with the Qwen3-1.7B base model.
+
+runtime: ollama
+
+hardware_tested: >-
+  Training and Colab inference: NVIDIA Tesla T4 with 16 GB VRAM.
+  Local inference was also tested using Ollama.
+
+demo_video: "https://lnkd.in/p/dmt7DTBH"
+
+repo_link: "https://github.com/ProMBZ/finetune-anywhere/tree/project-01-n8n-workflow-repair"
+
+before_after:
+  prompt: >-
+    {"case_id":"case-46ed72e170d3eb81","workflow":{"nodes":[{"name":"Webhook","type":"n8n-nodes-base.webhook","typeVersion":1,"position":[220,220],"parameters":{}},{"name":"Normalize Event 015","type":"n8n-nodes-base.set","typeVersion":3.4,"position":[220,220],"parameters":{"assignments":{"assignments":[{"id":"assignment-url","name":"url","value":"{{ $json.contact.email }}","type":"string"}]},"options":{}}}],"connections":{}},"execution_error":"The Set node stores the brace expression as literal text rather than evaluating it.","input_data":{"contact":{"email":"ari5000@example.test"},"event":"E-5000"},"expected_behavior":"Evaluate the expression and assign the contact email.","version_context":"The installed n8n version was not supplied. Do not infer version-specific settings.","evidence_note":"Synthetic held-out scenario. Use supplied evidence and retrieved official documentation; request review when evidence is incomplete.","documentation_context":[{"source_id":"wait-node","url":"https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait.md","excerpt":"#### On Form Response options"}]}
+
+  base_output: |
+    ```json
+    {
+      "category": "code_node",
+      "diagnosis_code": "RETURN_VALUE_NOT_ARRAY",
+      "faulty_node": "Normalize Event 015",
+      "root_cause": "The Set node is storing the brace expression as literal text rather than evaluating it, which prevents the expression from being used as expected.",
+      "patch": [],
+      "needs_human_review": true
+    }
+    ```
+
+  finetuned_output: |
+    {"category":"expression","diagnosis_code":"EXPRESSION_PREFIX_MISSING","faulty_node":"Normalize Event 015","root_cause":"The expression starts with an unescaped left brace; the node requires a leading = operator.","patch":[{"op":"replace","path":"/nodes/1/parameters/assignments/assignments/0/value","value":"={{ $json.contact.email }}"}],"needs_human_review":false}
