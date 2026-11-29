@@ -1,0 +1,8 @@
+{
+  "category": "credentials",
+  "diagnosis_code": "OAUTH_CREDENTIAL_EXPIRED",
+  "faulty_node": "Fetch Customer Records",
+  "root_cause": "The OAuth credential's refresh token has expired and requires reconnection.",
+  "patch": [],
+  "needs_human_review": true
+}
