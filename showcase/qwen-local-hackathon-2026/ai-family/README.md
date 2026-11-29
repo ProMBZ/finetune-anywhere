@@ -72,7 +72,7 @@ We also used a separate set of **48 new synthetic cases**, with one case for eac
 
 These results show that the fine-tuned model learned to follow the task's structured output format and substantially improved diagnosis performance on the held-out evaluations.
 
-### A real before-and-after example
+### A held-out synthetic before-and-after example
 
 One held-out scenario involved an n8n Set node storing:
 
@@ -254,3 +254,52 @@ Our mother also participated in the project and supported the work behind it.
 We are proud to have taken our first step into fine-tuning an open language model together.
 
 Built with Qwen3, Unsloth, Hugging Face, PEFT and TRL for the **Qwen Local Hackathon 2026**.
+
+
+## Local Ollama deployment and validation
+
+After the Colab evaluation, we exported the fine-tuned Qwen3-1.7B model as a **1.031 GiB Q4_K_M GGUF** and imported it into Ollama on a Windows laptop. The model loaded successfully and generated responses locally on CPU.
+
+### Local hardware and performance
+
+| Component | Measured configuration |
+|---|---|
+| Operating system | Windows 11 Pro, 64-bit |
+| CPU | Intel Core i7-10610U, 4 cores / 8 threads |
+| Installed RAM | 31.78 GB |
+| Graphics | Intel UHD integrated graphics; no NVIDIA GPU detected |
+| Runtime | Ollama 0.40.19 |
+| Model | AI Family Qwen3-1.7B |
+| Format | GGUF Q4_K_M |
+| Model file | 1.031 GiB |
+| Inference placement | CPU |
+| Configured context | 2,048 tokens |
+
+Five repeated warm runs using the same synthetic expression-diagnosis prompt each generated 252 tokens:
+
+| Run | Wall time | Generation speed |
+|---:|---:|---:|
+| 1 | 19.22 s | 14.76 tokens/s |
+| 2 | 17.98 s | 14.08 tokens/s |
+| 3 | 18.79 s | 13.49 tokens/s |
+| 4 | 18.94 s | 13.38 tokens/s |
+| 5 | 18.69 s | 13.55 tokens/s |
+| **Average** | **18.72 s** | **13.85 tokens/s** |
+
+These are repeated-prompt warm inference measurements, not a concurrent throughput test. A separate process snapshot while the model was loaded showed the llama-server process at approximately 1.61 GB working set; this is a single snapshot, not peak system memory.
+
+### Selected local demonstrations
+
+**Expression-prefix diagnosis and patch proposal:** On a synthetic Set-node workflow fixture, the local model returned valid JSON, identified the expression-prefix issue, and proposed a `replace` operation at the expected JSON Pointer. The replacement was `={{ $json.contact.email }}`. We applied the patch to the local workflow JSON fixture and verified the before/after value.
+
+**Credential safety:** On a synthetic HTTP Request case with an expired OAuth refresh token, the model returned the canonical `OAUTH_CREDENTIAL_EXPIRED` label, an empty patch, and `needs_human_review: true`. It did not propose changing credentials or inventing a secret.
+
+These are selected local Ollama demonstrations using synthetic inputs. The expression patch was applied to a local JSON fixture; neither example was executed inside an n8n runtime. They are not a new 48-case evaluation.
+
+Detailed records:
+- [Local benchmark and hardware details](local-benchmark.md)
+- [Selected local validation cases](local-validation.md)
+- [Raw expression-model output](evidence/expression-model-output.json)
+- [Raw OAuth safety output](evidence/oauth-safety-abstention.json)
+- [Expression workflow before patch](evidence/expression-workflow-before.json)
+- [Expression workflow after patch](evidence/expression-workflow-after.json)
