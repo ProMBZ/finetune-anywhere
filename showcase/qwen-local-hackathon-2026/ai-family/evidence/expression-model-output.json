@@ -1,0 +1,12 @@
+{
+  "category": "expression",
+  "diagnosis_code": "expression_prefix_missing",
+  "faulty_node": "Normalize Event 015",
+  "root_cause": "The expression uses a literal text format without the required equals sign for evaluated expressions.",
+  "patch": [{
+    "op": "replace",
+    "path": "/nodes/1/parameters/assignments/assignments/0/value",
+    "value": "={{ $json.contact.email }}"
+  }],
+  "needs_human_review": false
+}
