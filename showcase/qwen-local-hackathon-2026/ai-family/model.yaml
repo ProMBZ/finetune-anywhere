@@ -30,14 +30,19 @@ dataset:
 model_link: "https://huggingface.co/mbz14151/ai-family-qwen3-n8n-workflow-repair"
 
 quantization: >-
-  4-bit QLoRA training. Published artifact is a 69.8 MB Safetensors
-  LoRA adapter used with the Qwen3-1.7B base model.
+  4-bit QLoRA training. The published training artifact is a 69.8 MB
+  Safetensors LoRA adapter used with Qwen3-1.7B. A merged Q4_K_M GGUF
+  export (1.031 GiB) was also created and imported into Ollama for
+  local CPU inference.
 
 runtime: ollama
 
 hardware_tested: >-
   Training and Colab inference: NVIDIA Tesla T4 with 16 GB VRAM.
-  Local inference was also tested using Ollama.
+  Local inference: Windows 11 Pro, Intel Core i7-10610U (4 cores / 8 threads),
+  31.78 GB RAM, Intel UHD integrated graphics, CPU-only using Ollama 0.40.19.
+  Five repeated warm runs averaged 13.85 generated tokens/second,
+  with 252 generated tokens and 18.72 seconds average wall time.
 
 demo_video: "https://lnkd.in/p/dmt7DTBH"
 
