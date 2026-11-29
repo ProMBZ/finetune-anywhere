@@ -226,35 +226,6 @@ We successfully loaded the published adapter and generated a response in Colab. 
 
 The published Hugging Face artifact is a LoRA adapter, not a standalone copy of the complete base model.
 
-## Scope and limitations
-
-This is an experimental, task-specific model. Its training and evaluation examples are synthetic. The main evaluation has four examples per diagnosis code, while the independent challenge has one example per code.
-
-Patch applicability is measured using JSON Patch and synthetic workflow-structure checks, not live execution inside an n8n instance. A proposed patch should always be reviewed and tested before being applied to an actual workflow.
-
-The model is intended to assist troubleshooting, not replace human review or claim autonomous production repair.
-
-## Project links
-
-- **Hugging Face model:** https://huggingface.co/mbz14151/ai-family-qwen3-n8n-workflow-repair
-- **Source code and training notebook:** https://github.com/ProMBZ/finetune-anywhere/tree/project-01-n8n-workflow-repair
-- **Google Colab notebook:** https://colab.research.google.com/github/ProMBZ/finetune-anywhere/blob/project-01-n8n-workflow-repair/paths/colab/n8n-workflow-repair.ipynb
-- **Demo:** https://lnkd.in/p/dmt7DTBH
-
-## The team behind AI Family
-
-This was a family project built by siblings:
-
-- Muhammad Bin Zohaib — [@ProMBZ](https://github.com/ProMBZ)
-- [@abubakarzohaib141](https://github.com/abubakarzohaib141)
-- [@syedahafsa12](https://github.com/syedahafsa12)
-
-Our mother also participated in the project and supported the work behind it.
-
-We are proud to have taken our first step into fine-tuning an open language model together.
-
-Built with Qwen3, Unsloth, Hugging Face, PEFT and TRL for the **Qwen Local Hackathon 2026**.
-
 
 ## Local Ollama deployment and validation
 
@@ -303,3 +274,32 @@ Detailed records:
 - [Raw OAuth safety output](evidence/oauth-safety-abstention.json)
 - [Expression workflow before patch](evidence/expression-workflow-before.json)
 - [Expression workflow after patch](evidence/expression-workflow-after.json)
+
+## Scope and limitations
+
+This is an experimental, task-specific model. Its training and evaluation examples are synthetic. The main evaluation has four examples per diagnosis code, while the independent challenge has one example per code.
+
+Patch applicability is measured using JSON Patch and synthetic workflow-structure checks, not live execution inside an n8n instance. A proposed patch should always be reviewed and tested before being applied to an actual workflow.
+
+The model is intended to assist troubleshooting, not replace human review or claim autonomous production repair.
+
+## Project links
+
+- **Hugging Face model:** https://huggingface.co/mbz14151/ai-family-qwen3-n8n-workflow-repair
+- **Source code and training notebook:** https://github.com/ProMBZ/finetune-anywhere/tree/project-01-n8n-workflow-repair
+- **Google Colab notebook:** https://colab.research.google.com/github/ProMBZ/finetune-anywhere/blob/project-01-n8n-workflow-repair/paths/colab/n8n-workflow-repair.ipynb
+- **Demo:** https://lnkd.in/p/dmt7DTBH
+
+## The team behind AI Family
+
+This was a family project built by siblings:
+
+- Muhammad Bin Zohaib — [@ProMBZ](https://github.com/ProMBZ)
+- [@abubakarzohaib141](https://github.com/abubakarzohaib141)
+- [@syedahafsa12](https://github.com/syedahafsa12)
+
+Our mother also participated in the project and supported the work behind it.
+
+We are proud to have taken our first step into fine-tuning an open language model together.
+
+Built with Qwen3, Unsloth, Hugging Face, PEFT and TRL for the **Qwen Local Hackathon 2026**.
