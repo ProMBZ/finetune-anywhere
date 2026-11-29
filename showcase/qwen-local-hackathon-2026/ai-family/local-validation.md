@@ -63,4 +63,4 @@ A synthetic HTTP Request node reports `401 invalid_grant` and an expired OAuth r
 
 ## Scope
 
-These tests demonstrate that the exported fine-tuned model loads and generates locally through Ollama, that it can propose a fixture-level expression repair, and that it can abstain on a credential-safety case. They do not demonstrate execution of a repaired workflow inside n8n. The project's existing 192-case and 48-case evaluations are separate synthetic held-out evaluations performed in the Colab evaluation pipeline.
+These two tests document local-only Ollama checks: model loading and generation, a fixture-level expression repair, and credential-safety abstention. Neither test, as documented in this file, is an execution inside n8n. A separate live workflow execution using the expression repair is documented in the project README: the reviewed patch was applied to a workflow copy in n8n Cloud 2.49.8 and verified in execution 2910. The separate OAuth integration-runner check is also summarized in the README. The project's 192-case and 48-case evaluations remain separate synthetic held-out evaluations performed in the Colab evaluation pipeline.
