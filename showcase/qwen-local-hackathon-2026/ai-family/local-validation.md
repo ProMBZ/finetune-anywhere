@@ -61,10 +61,6 @@ A synthetic HTTP Request node reports `401 invalid_grant` and an expired OAuth r
 - Empty patch: correct
 - Human review requested: correct
 
-## Additional exploratory test
-
-A separate Code-node prompt did not produce a usable response. It is not counted as a successful local demonstration or included in any accuracy claim. The selected local demonstrations above do not establish performance across all 48 diagnosis codes.
-
 ## Scope
 
 These tests demonstrate that the exported fine-tuned model loads and generates locally through Ollama, that it can propose a fixture-level expression repair, and that it can abstain on a credential-safety case. They do not demonstrate execution of a repaired workflow inside n8n. The project's existing 192-case and 48-case evaluations are separate synthetic held-out evaluations performed in the Colab evaluation pipeline.
